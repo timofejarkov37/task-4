@@ -41,5 +41,29 @@ static const char *value_in_token(const char *rest, const char *seps)
     return rest;
 }
 
+static int validate_c_flags(const char *flags)
+{
+    const char *valid = "aADS";
+    int seen[256] = {0};
+
+    if (!flags || *flags == '\0') {
+        fprintf(stderr, "Error: option -C requires an argument from {a,A,D,S}.\n");
+        return 0;
+    }
+
+    for (const char *p = flags; *p; p++) {
+        if (!strchr(valid, *p)) {
+            fprintf(stderr, "Error: invalid character '%c' in -C (valid: a, A, D, S).\n", *p);
+                    return 0;
+        }
+        if (seen[*p]) { 
+            fprintf(stderr, "Error: character '%c' in -C is duplicated.\n", *p);
+            return 0;
+        }
+        seen[*p] = 1;
+    }
+    return 1;
+}
+
 
 }
