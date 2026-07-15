@@ -1,0 +1,5 @@
+LIBRARY passgen
+EXPORTS
+    parse_args
+    params_init
+    generate_passwords
