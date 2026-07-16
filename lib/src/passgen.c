@@ -48,4 +48,17 @@ static int build_alphabet(const char *c_flags, char *buf, int buf_size)
     return len;
 }
 
+static void dedup_alphabet(char *alpha)
+{
+    int seen[256] = {0};
+    int j = 0;
+    for (int i = 0; alpha[i]; i++) {
+        unsigned char c = (unsigned char)alpha[i];
+        if (!seen[c]) {
+            seen[c] = 1;
+            alpha[j++] = alpha[i];
+        }
+    }
+    alpha[j] = '\0';
+}
 }
